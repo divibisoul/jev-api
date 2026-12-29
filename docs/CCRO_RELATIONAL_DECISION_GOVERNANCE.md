@@ -68,3 +68,12 @@ Reopen the affected scope when a new source, question version, provider, answer-
 The shared CC–RO framework preserves three dual nuclei and six identities: Brahmā–Sarasvatī, Viṣṇu–Lakṣmī and Śiva–Śakti. The triune relation is recorded as a conceptual/ontological model in which a relation can yield a third result that becomes input to another cycle. The Supreme Divinity as Provedor of mechanisms is a theological premise within that framework.
 
 This framing does not make the local software component identical to a deity, does not transfer runtime ownership between repositories, and is not engineering evidence. Code-level manifestation still requires an explicit contract, implementation, test, trace and observed result. The local owner and its execution boundary remain unchanged.
+
+
+## Operational mapping of CC, RO and the relational field
+
+**State:** PROPOSED_DOMAIN_MAPPING for JEV; it does not make the software component identical to a metaphysical nucleus.
+
+CC examines supplied state and typed questions; RO turns evaluated evidence into a typed decision with uncertainty and guardrails; the relational field connects state, question, decision and consuming application.
+
+Keep the three operations distinct and mutually related. The relational field is not a new microservice or a substitute for local ownership. The supplied framework names a measure of relation but does not define a unit, calibration or measurement protocol; retain that as NOT_DEFINED and do not invent a metric. Symbolic/ontological framing can guide architecture, while only code, tests and proportional runtime traces establish local engineering behavior.
