@@ -61,3 +61,10 @@ Each decision cycle must expose its beginning (input and provenance), middle (qu
 ## Reopening triggers
 
 Reopen the affected scope when a new source, question version, provider, answer-space change, confidence calibration result, authorization rule, downstream consumer, adverse outcome or previously unknown dependency changes the decision contract.
+
+
+## Ontological framing and engineering boundary
+
+The shared CC–RO framework preserves three dual nuclei and six identities: Brahmā–Sarasvatī, Viṣṇu–Lakṣmī and Śiva–Śakti. The triune relation is recorded as a conceptual/ontological model in which a relation can yield a third result that becomes input to another cycle. The Supreme Divinity as Provedor of mechanisms is a theological premise within that framework.
+
+This framing does not make the local software component identical to a deity, does not transfer runtime ownership between repositories, and is not engineering evidence. Code-level manifestation still requires an explicit contract, implementation, test, trace and observed result. The local owner and its execution boundary remain unchanged.
