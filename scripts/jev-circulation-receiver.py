@@ -39,9 +39,9 @@ def parse(raw):
     return json.loads(raw,object_pairs_hook=unique_pairs,parse_constant=lambda x:(_ for _ in ()).throw(ValueError("nonfinite")))
 
 class Receiver:
-    def __init__(self,key,clock=time.monotonic,*,origin="N01"):
+    def __init__(self,key,clock=time.monotonic,*,origin="N01",sandhi_publisher=None):
         if len(key.encode())<32 or not (re.fullmatch(r"N0[1-7]",origin) or origin in ("SARA","CCRO")):raise CirculationError("CIRCULATION_CONFIG_INVALID",503)
-        self.key=key;self.origin=origin;self.clock=clock;self.seen={};self.history=[]
+        self.key=key;self.origin=origin;self.clock=clock;self.seen={};self.history=[];self.sandhi_publisher=sandhi_publisher
         self.limit=8;self.used=0;self.expires=0.0;self.lock=threading.RLock()
         # Owner-local dispatch to two different consumers. No model provider execution.
         self.subscribers={EVENT:self.consume_observation,CONTROL:self.regulate_admission}
@@ -89,7 +89,16 @@ class Receiver:
             if self.origin!="N01":receipt.update(origin=self.origin,bodySha256=hashlib.sha256(raw).hexdigest())
             self.history=self.history[-100:]
             out=base64.b64encode(encoded(receipt)).decode()
-            return {"receipt_b64":out,"consumerProof":origin_proof(self.key,self.origin,"/receipt",cap,corr,out)}
+            response={"receipt_b64":out,"consumerProof":origin_proof(self.key,self.origin,"/receipt",cap,corr,out)}
+        # Existing effect is complete. Optional fruit publication may be unconfirmed;
+        # never replay or alter the signed owner receipt because of delivery failure.
+        if self.sandhi_publisher is not None:
+            try:
+                from jev_sandhi_observation import make_observation
+                observation=make_observation(cap,self.origin,corr,p,receipt)
+                if observation is not None:self.sandhi_publisher(observation)
+            except Exception:print(f"JEV_SANDHI_OBSERVATION {corr} UNCONFIRMED",flush=True)
+        return response
 
 class Handler(BaseHTTPRequestHandler):
     def setup(self):
@@ -118,9 +127,18 @@ def main():
     keys.update({f"N0{i}":os.getenv(f"SOUL_CIRCULATION_N0{i}_JEV_KEY","") for i in range(2,8)})
     if os.getenv("SOUL_ORIGIN_CIRCULATION_V3_ENABLED")=="true":
         keys.update({origin:os.getenv(f"SOUL_CIRCULATION_{origin}_JEV_KEY","") for origin in ("SARA","CCRO")})
-    receivers={origin:Receiver(key,origin=origin) for origin,key in keys.items() if len(key.encode())>=32 and list(keys.values()).count(key)==1}
+    sandhi=None
+    if os.getenv("JEV_SANDHI_OBSERVATION_ENABLED")=="true":
+        if os.getenv("SOUL_ORIGIN_CIRCULATION_V3_ENABLED")!="true":raise RuntimeError("SANDHI_REQUIRES_AUTHENTICATED_V3")
+        from jev_sandhi_observation import SandhiPublisher, Gateway
+        gateway=Gateway(os.environ["SOUL_MESH_N07_URL"],os.environ["SOUL_LOGICAL_JEV_GATEWAY_KEY"])
+        sandhi=SandhiPublisher(gateway)
+    receivers={origin:Receiver(key,origin=origin,sandhi_publisher=sandhi) for origin,key in keys.items() if len(key.encode())>=32 and list(keys.values()).count(key)==1}
     if not receivers:raise RuntimeError("CIRCULATION_CONFIG_INVALID")
     server=HTTPServer(("127.0.0.1",int(os.environ["JEV_CIRCULATION_PORT"])),Handler);server.receivers=receivers
-    server.serve_forever()
+    try:server.serve_forever()
+    finally:
+        server.server_close()
+        if sandhi is not None:sandhi.close()
 
 if __name__=="__main__":main()
