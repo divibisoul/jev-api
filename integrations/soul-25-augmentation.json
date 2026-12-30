@@ -4,7 +4,7 @@
   "component_id": "JEV",
   "component_repository": "divibisoul/jev-api",
   "native_authority": "preserved",
-  "access_model": "All 25 upstream capability sources are first-class in the JEV decision/guardrail fabric. Direct affinity is reserved for typed decisions, context, evaluation, routing and safety; executable model access remains the N07 JEV boundary.",
+  "access_model": "All 25 upstream capability sources are first-class in the JEV decision/guardrail fabric. Direct affinity is reserved for typed decisions, context, evaluation, routing and safety; executable model access remains the N07 JEV boundary. Catalog relation is not provider execution. Prior 16-source declaration retained with exact original bytes.",
   "external_provider_count": 25,
   "external_providers": [
     {
@@ -31,7 +31,27 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC",
+      "genealogy": {
+        "prior_source": "0143980833a4351f9e73d7141555b62ed1e798e0",
+        "prior_record": {
+          "id": "superpowers",
+          "capabilities": [
+            "agentic-skills",
+            "subagents",
+            "planning",
+            "tdd",
+            "review",
+            "debugging"
+          ],
+          "direct_affinity": false,
+          "access": "N07 canonical federation",
+          "structural_state": "REAL",
+          "runtime_state": "PROJECTED",
+          "requires_adapter": true
+        },
+        "reconciliation": "direct_affinity prior declaration retained; directAffinity current catalog relation, not runtime routing or ownership"
+      }
     },
     {
       "id": "superagi",
@@ -56,7 +76,26 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC",
+      "genealogy": {
+        "prior_source": "0143980833a4351f9e73d7141555b62ed1e798e0",
+        "prior_record": {
+          "id": "superagi",
+          "capabilities": [
+            "autonomous-agents",
+            "tools",
+            "memory",
+            "multimodal",
+            "telemetry"
+          ],
+          "direct_affinity": false,
+          "access": "N07 canonical federation",
+          "structural_state": "REAL",
+          "runtime_state": "PROJECTED",
+          "requires_adapter": true
+        },
+        "reconciliation": "direct_affinity prior declaration retained; directAffinity current catalog relation, not runtime routing or ownership"
+      }
     },
     {
       "id": "langgraph",
@@ -80,7 +119,24 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC",
+      "genealogy": {
+        "prior_source": "0143980833a4351f9e73d7141555b62ed1e798e0",
+        "prior_record": {
+          "id": "langgraph",
+          "capabilities": [
+            "stateful-agents",
+            "durable-workflows",
+            "orchestration"
+          ],
+          "direct_affinity": false,
+          "access": "N07 canonical federation",
+          "structural_state": "REAL",
+          "runtime_state": "PROJECTED",
+          "requires_adapter": true
+        },
+        "reconciliation": "direct_affinity prior declaration retained; directAffinity current catalog relation, not runtime routing or ownership"
+      }
     },
     {
       "id": "crewai",
@@ -103,7 +159,24 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC",
+      "genealogy": {
+        "prior_source": "0143980833a4351f9e73d7141555b62ed1e798e0",
+        "prior_record": {
+          "id": "crewai",
+          "capabilities": [
+            "multi-agent-crews",
+            "flows",
+            "role-specialization"
+          ],
+          "direct_affinity": false,
+          "access": "N07 canonical federation",
+          "structural_state": "REAL",
+          "runtime_state": "PROJECTED",
+          "requires_adapter": true
+        },
+        "reconciliation": "direct_affinity prior declaration retained; directAffinity current catalog relation, not runtime routing or ownership"
+      }
     },
     {
       "id": "microsoft-agent-framework",
@@ -127,7 +200,25 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC",
+      "genealogy": {
+        "prior_source": "0143980833a4351f9e73d7141555b62ed1e798e0",
+        "prior_record": {
+          "id": "microsoft-agent-framework",
+          "capabilities": [
+            "agents",
+            "workflows",
+            "MCP",
+            "A2A"
+          ],
+          "direct_affinity": false,
+          "access": "N07 canonical federation",
+          "structural_state": "REAL",
+          "runtime_state": "PROJECTED",
+          "requires_adapter": true
+        },
+        "reconciliation": "direct_affinity prior declaration retained; directAffinity current catalog relation, not runtime routing or ownership"
+      }
     },
     {
       "id": "openhands",
@@ -150,7 +241,24 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC",
+      "genealogy": {
+        "prior_source": "0143980833a4351f9e73d7141555b62ed1e798e0",
+        "prior_record": {
+          "id": "openhands",
+          "capabilities": [
+            "software-agents",
+            "tool-use",
+            "execution"
+          ],
+          "direct_affinity": false,
+          "access": "N07 canonical federation",
+          "structural_state": "REAL",
+          "runtime_state": "PROJECTED",
+          "requires_adapter": true
+        },
+        "reconciliation": "direct_affinity prior declaration retained; directAffinity current catalog relation, not runtime routing or ownership"
+      }
     },
     {
       "id": "metagpt",
@@ -173,7 +281,24 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC",
+      "genealogy": {
+        "prior_source": "0143980833a4351f9e73d7141555b62ed1e798e0",
+        "prior_record": {
+          "id": "metagpt",
+          "capabilities": [
+            "role-based-agents",
+            "multi-agent-collaboration",
+            "software-process"
+          ],
+          "direct_affinity": false,
+          "access": "N07 canonical federation",
+          "structural_state": "REAL",
+          "runtime_state": "PROJECTED",
+          "requires_adapter": true
+        },
+        "reconciliation": "direct_affinity prior declaration retained; directAffinity current catalog relation, not runtime routing or ownership"
+      }
     },
     {
       "id": "agentscope",
@@ -201,7 +326,28 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC",
+      "genealogy": {
+        "prior_source": "0143980833a4351f9e73d7141555b62ed1e798e0",
+        "prior_record": {
+          "id": "agentscope",
+          "capabilities": [
+            "agents",
+            "teams",
+            "tools",
+            "memory",
+            "sandbox",
+            "A2A",
+            "voice"
+          ],
+          "direct_affinity": false,
+          "access": "N07 canonical federation",
+          "structural_state": "REAL",
+          "runtime_state": "PROJECTED",
+          "requires_adapter": true
+        },
+        "reconciliation": "direct_affinity prior declaration retained; directAffinity current catalog relation, not runtime routing or ownership"
+      }
     },
     {
       "id": "letta-code",
@@ -223,7 +369,24 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC",
+      "genealogy": {
+        "prior_source": "0143980833a4351f9e73d7141555b62ed1e798e0",
+        "prior_record": {
+          "id": "letta-code",
+          "capabilities": [
+            "stateful-agents",
+            "persistent-memory",
+            "identity"
+          ],
+          "direct_affinity": false,
+          "access": "N07 canonical federation",
+          "structural_state": "REAL",
+          "runtime_state": "PROJECTED",
+          "requires_adapter": true
+        },
+        "reconciliation": "direct_affinity prior declaration retained; directAffinity current catalog relation, not runtime routing or ownership"
+      }
     },
     {
       "id": "browser-use",
@@ -244,7 +407,23 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC",
+      "genealogy": {
+        "prior_source": "0143980833a4351f9e73d7141555b62ed1e798e0",
+        "prior_record": {
+          "id": "browser-use",
+          "capabilities": [
+            "browser-agents",
+            "web-automation"
+          ],
+          "direct_affinity": false,
+          "access": "N07 canonical federation",
+          "structural_state": "REAL",
+          "runtime_state": "PROJECTED",
+          "requires_adapter": true
+        },
+        "reconciliation": "direct_affinity prior declaration retained; directAffinity current catalog relation, not runtime routing or ownership"
+      }
     },
     {
       "id": "smolagents",
@@ -268,7 +447,25 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC",
+      "genealogy": {
+        "prior_source": "0143980833a4351f9e73d7141555b62ed1e798e0",
+        "prior_record": {
+          "id": "smolagents",
+          "capabilities": [
+            "code-agents",
+            "tools",
+            "MCP",
+            "multimodal"
+          ],
+          "direct_affinity": false,
+          "access": "N07 canonical federation",
+          "structural_state": "REAL",
+          "runtime_state": "PROJECTED",
+          "requires_adapter": true
+        },
+        "reconciliation": "direct_affinity prior declaration retained; directAffinity current catalog relation, not runtime routing or ownership"
+      }
     },
     {
       "id": "pydantic-ai",
@@ -293,7 +490,25 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC",
+      "genealogy": {
+        "prior_source": "0143980833a4351f9e73d7141555b62ed1e798e0",
+        "prior_record": {
+          "id": "pydantic-ai",
+          "capabilities": [
+            "typed-agents",
+            "tools",
+            "subagents",
+            "durable-execution"
+          ],
+          "direct_affinity": true,
+          "access": "N07 canonical federation",
+          "structural_state": "REAL",
+          "runtime_state": "PROJECTED",
+          "requires_adapter": true
+        },
+        "reconciliation": "direct_affinity prior declaration retained; directAffinity current catalog relation, not runtime routing or ownership"
+      }
     },
     {
       "id": "llama-index",
@@ -316,7 +531,25 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC",
+      "genealogy": {
+        "prior_source": "0143980833a4351f9e73d7141555b62ed1e798e0",
+        "prior_record": {
+          "id": "llama-index",
+          "capabilities": [
+            "RAG",
+            "indexing",
+            "retrieval",
+            "agent-workflows"
+          ],
+          "direct_affinity": false,
+          "access": "N07 canonical federation",
+          "structural_state": "REAL",
+          "runtime_state": "PROJECTED",
+          "requires_adapter": true
+        },
+        "reconciliation": "direct_affinity prior declaration retained; directAffinity current catalog relation, not runtime routing or ownership"
+      }
     },
     {
       "id": "dspy",
@@ -339,7 +572,24 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC",
+      "genealogy": {
+        "prior_source": "0143980833a4351f9e73d7141555b62ed1e798e0",
+        "prior_record": {
+          "id": "dspy",
+          "capabilities": [
+            "LM-programming",
+            "optimization",
+            "reasoning-pipelines"
+          ],
+          "direct_affinity": false,
+          "access": "N07 canonical federation",
+          "structural_state": "REAL",
+          "runtime_state": "PROJECTED",
+          "requires_adapter": true
+        },
+        "reconciliation": "direct_affinity prior declaration retained; directAffinity current catalog relation, not runtime routing or ownership"
+      }
     },
     {
       "id": "whisper",
@@ -359,7 +609,22 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC",
+      "genealogy": {
+        "prior_source": "0143980833a4351f9e73d7141555b62ed1e798e0",
+        "prior_record": {
+          "id": "whisper",
+          "capabilities": [
+            "speech-to-text"
+          ],
+          "direct_affinity": false,
+          "access": "N07 canonical federation",
+          "structural_state": "REAL",
+          "runtime_state": "PROJECTED",
+          "requires_adapter": true
+        },
+        "reconciliation": "direct_affinity prior declaration retained; directAffinity current catalog relation, not runtime routing or ownership"
+      }
     },
     {
       "id": "kokoro",
@@ -379,7 +644,22 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC",
+      "genealogy": {
+        "prior_source": "0143980833a4351f9e73d7141555b62ed1e798e0",
+        "prior_record": {
+          "id": "kokoro",
+          "capabilities": [
+            "text-to-speech"
+          ],
+          "direct_affinity": false,
+          "access": "N07 canonical federation",
+          "structural_state": "REAL",
+          "runtime_state": "PROJECTED",
+          "requires_adapter": true
+        },
+        "reconciliation": "direct_affinity prior declaration retained; directAffinity current catalog relation, not runtime routing or ownership"
+      }
     },
     {
       "id": "everything-claude-code",
@@ -405,7 +685,7 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC"
     },
     {
       "id": "swarmclaw",
@@ -430,7 +710,7 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC"
     },
     {
       "id": "mem0",
@@ -452,7 +732,7 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC"
     },
     {
       "id": "letta",
@@ -475,7 +755,7 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC"
     },
     {
       "id": "langfuse",
@@ -500,7 +780,7 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC"
     },
     {
       "id": "vllm",
@@ -522,7 +802,7 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC"
     },
     {
       "id": "sglang",
@@ -544,7 +824,7 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC"
     },
     {
       "id": "ray",
@@ -568,7 +848,7 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC"
     },
     {
       "id": "megatron-lm",
@@ -590,7 +870,7 @@
       "state": "CATALOG_BOUND",
       "structural_state": "REAL",
       "requires_adapter": true,
-      "runtime_state": "PROJECTED"
+      "runtime_state": "NOT_EXECUTED_IN_JEV_FABRIC"
     }
   ],
   "soul_peer_count": 9,
@@ -622,7 +902,47 @@
     "fabric": "scripts/jev-capability-fabric.mjs",
     "execution": "N07 jev.systemone@1.0.0",
     "rule": "source -> decision affinity -> N07 JEV adapter -> real JEV response -> typed guardrail",
-    "no_fake_runtime_success": true
+    "no_fake_runtime_success": true,
+    "runtime_state": "EXTERNAL_PROVIDER_NOT_EXECUTED",
+    "provider_executable_capabilities": []
   },
-  "rule": "JEV retains typed decision/guardrail authority as a capability boundary; external sources augment context/evaluation and never replace N07 orchestration."
+  "rule": "JEV retains typed decision/guardrail authority as a capability boundary; external sources augment context/evaluation and never replace N07 orchestration.",
+  "genealogy": {
+    "records": [
+      {
+        "file": "integrations/genealogy/jev-boundary-0143980.json",
+        "sha256": "3000b4e969ccfd58efadb27937b40c99c6137eb984e171c46dd204e5a172a4c9"
+      },
+      {
+        "file": "integrations/genealogy/jev-boundary-a34f347.json",
+        "sha256": "a3285fb197a60f3d1452fdb8de876e1a304cd7361bfcddd593450f27c83c03cc"
+      },
+      {
+        "file": "integrations/genealogy/jev-fabric-16-source-0143980.json",
+        "sha256": "62e0fd2de98ae08668c4512630e98ee8079a923ef968c2ced36dcbbab7467f00"
+      },
+      {
+        "file": "integrations/genealogy/jev-fabric-25-source-a34f347.json",
+        "sha256": "5b04f11a97b63aaf1b45716f2767e950691692f7ca7bde16502d45a8a01746a6"
+      }
+    ],
+    "prior_graph": "SOUL-25-capability-fabric",
+    "previous_provider_count": 16,
+    "recovered_provider_count": 25,
+    "previous_access_model": "All 16 upstream capability sources are discoverable through canonical N07; direct-affinity providers are preferred for this component.",
+    "previous_engineering_agents": {
+      "default": [
+        "soul.engineer.adapter",
+        "soul.engineer.runtime",
+        "soul.engineer.verification",
+        "soul.engineer.resilience"
+      ],
+      "component": [
+        "soul.engineer.runtime",
+        "soul.engineer.verification"
+      ]
+    },
+    "previous_rule": "External capabilities reinforce native SOUL functions; they do not replace ownership. Runtime success requires real adapter/configuration/evidence.",
+    "runtime_scope": "CATALOG_ONLY"
+  }
 }

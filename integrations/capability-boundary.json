@@ -39,10 +39,15 @@
     "execution": "typed decision boundary",
     "verification": "schema validation + fail-closed decision tests",
     "structural_state": "REAL",
-    "runtime_state": "PROJECTED_UNTIL_REAL_JEV_E2E",
+    "runtime_state": "CATALOG_ONLY_PROVIDER_RUNTIME_NOT_EXECUTED",
     "external_fabric": "scripts/jev-capability-fabric.mjs",
     "resident_agent": "JEV.resident"
   },
   "rule": "upstream source remains independent; adapter/configuration/runtime evidence is required before EXECUTABLE",
-  "upstream_capability_source_count": 25
+  "upstream_capability_source_count": 25,
+  "genealogy": {
+    "previous_boundary": "integrations/genealogy/jev-boundary-0143980.json",
+    "recovered_boundary": "integrations/genealogy/jev-boundary-a34f347.json",
+    "canonical_control_plane_preserved": true
+  }
 }
