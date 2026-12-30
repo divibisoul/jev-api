@@ -40,7 +40,7 @@ def parse(raw):
 
 class Receiver:
     def __init__(self,key,clock=time.monotonic,*,origin="N01"):
-        if len(key.encode())<32 or not re.fullmatch(r"N0[1-7]",origin):raise CirculationError("CIRCULATION_CONFIG_INVALID",503)
+        if len(key.encode())<32 or not (re.fullmatch(r"N0[1-7]",origin) or origin in ("SARA","CCRO")):raise CirculationError("CIRCULATION_CONFIG_INVALID",503)
         self.key=key;self.origin=origin;self.clock=clock;self.seen={};self.history=[]
         self.limit=8;self.used=0;self.expires=0.0;self.lock=threading.RLock()
         # Owner-local dispatch to two different consumers. No model provider execution.
@@ -105,7 +105,7 @@ class Handler(BaseHTTPRequestHandler):
             length=int(self.headers.get("Content-Length","0"))
             if not 0<length<=16384:raise CirculationError("CIRCULATION_PAYLOAD_BOUND",413)
             m=parse(self.rfile.read(length))
-            if not isinstance(m,dict) or set(m)!={"source","gateway","capability","correlation_id","timestamp_ms","payload"} or not isinstance(m["source"],str) or not re.fullmatch(r"N0[1-7]",m["source"]) or m["gateway"]!="N07" or type(m["timestamp_ms"]) is not int or abs(int(time.time()*1000)-m["timestamp_ms"])>30000:raise CirculationError("CIRCULATION_IDENTITY")
+            if not isinstance(m,dict) or set(m)!={"source","gateway","capability","correlation_id","timestamp_ms","payload"} or not isinstance(m["source"],str) or not (re.fullmatch(r"N0[1-7]",m["source"]) or m["source"] in ("SARA","CCRO")) or m["gateway"]!="N07" or type(m["timestamp_ms"]) is not int or abs(int(time.time()*1000)-m["timestamp_ms"])>30000:raise CirculationError("CIRCULATION_IDENTITY")
             receiver=self.server.receivers.get(m["source"])
             if receiver is None:raise CirculationError("CIRCULATION_CONFIG_INVALID",503)
             self.respond(200,receiver.receive(m["capability"],m["correlation_id"],m["payload"]))
@@ -116,6 +116,8 @@ def main():
     if os.getenv("JEV_CIRCULATION_ENABLED")!="true":raise RuntimeError("CIRCULATION_DISABLED")
     keys={"N01":os.getenv("SOUL_N01_CIRCULATION_JEV_KEY","")}
     keys.update({f"N0{i}":os.getenv(f"SOUL_CIRCULATION_N0{i}_JEV_KEY","") for i in range(2,8)})
+    if os.getenv("SOUL_ORIGIN_CIRCULATION_V3_ENABLED")=="true":
+        keys.update({origin:os.getenv(f"SOUL_CIRCULATION_{origin}_JEV_KEY","") for origin in ("SARA","CCRO")})
     receivers={origin:Receiver(key,origin=origin) for origin,key in keys.items() if len(key.encode())>=32 and list(keys.values()).count(key)==1}
     if not receivers:raise RuntimeError("CIRCULATION_CONFIG_INVALID")
     server=HTTPServer(("127.0.0.1",int(os.environ["JEV_CIRCULATION_PORT"])),Handler);server.receivers=receivers
