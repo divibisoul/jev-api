@@ -1,0 +1,12 @@
+{
+ "identity":"JEV.resident / SOUL-34-capability-fabric",
+ "source":{"main":"0143980833a4351f9e73d7141555b62ed1e798e0","recovered":"a34f347e77e134f258fb33f928dca281f6fccba8","source_branch":"integration/reconcile-current-jev-front-2026-10-06","paths":["scripts/jev-capability-fabric.mjs","scripts/jev-capability-fabric.test.mjs","scripts/jev-resident-agent.mjs","scripts/jev-resident-runtime.mjs"]},
+ "foundation":"JEV owns its decision schema; N07 owns authenticated orchestration and transport. Upstreams retain canonical ownership.",
+ "principle":"CC distinguishes observed Git source and catalog from an executed provider. RO reconstitutes missing imports and corrects mutation and false readiness.",
+ "laws":["No catalog entry proves execution","Published capabilities are declared, not demonstrated external runtime","Returned catalog views cannot modify the canonical provider list","Prior 16-source manifest remains preserved until semantic reconciliation"],
+ "rules":["Recover exact historical scripts, restore direct CLI output with import guard","Fix original JavaScript syntax and missing module failure","Return detached provider and fabric views; freeze resident descriptor","Declare external provider runtime NOT_EXECUTED and no executable provider list; no external network call or fake JEV response"],
+ "dual":"JEV schema authority + N07 orchestration; CC inspection + RO correction",
+ "triune":"identify source and contracts; preserve ownership and original catalog; manifest recovered local discovery, then validate real provider when access exists",
+ "proof":{"resident_catalog":"Node executed original 25-source recovered fabric; mutation regression tested; no provider executed","pydantic_ai_source_pin":"6bc07cf18b0641ea92343d8c589cfb922108b802","provider_runtime":"LACUNA: authenticated external access not configured; real provider test not executed"},
+ "rollback":"Revert candidate changes without altering remote branch history; original source commits preserved."
+}
