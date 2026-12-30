@@ -21,6 +21,10 @@ class CirculationError(RuntimeError):
 def proof(key,domain,cap,corr,b64):
     return hmac.new(key.encode(),("soul.n01.circulation/2"+domain+"\n"+cap+"\n"+corr+"\n"+b64).encode(),hashlib.sha256).hexdigest()
 
+def origin_proof(key,origin,domain,cap,corr,b64):
+    if origin=="N01":return proof(key,domain,cap,corr,b64)
+    return hmac.new(key.encode(),("soul.circulation/3"+domain+"\n"+origin+"\nJEV\n"+cap+"\n"+corr+"\n"+b64).encode(),hashlib.sha256).hexdigest()
+
 def encoded(value):
     return json.dumps(value,ensure_ascii=False,allow_nan=False,separators=(",",":")).encode()
 
@@ -35,9 +39,9 @@ def parse(raw):
     return json.loads(raw,object_pairs_hook=unique_pairs,parse_constant=lambda x:(_ for _ in ()).throw(ValueError("nonfinite")))
 
 class Receiver:
-    def __init__(self,key,clock=time.monotonic):
-        if len(key.encode())<32:raise CirculationError("CIRCULATION_CONFIG_INVALID",503)
-        self.key=key;self.clock=clock;self.seen={};self.history=[]
+    def __init__(self,key,clock=time.monotonic,*,origin="N01"):
+        if len(key.encode())<32 or not re.fullmatch(r"N0[1-7]",origin):raise CirculationError("CIRCULATION_CONFIG_INVALID",503)
+        self.key=key;self.origin=origin;self.clock=clock;self.seen={};self.history=[]
         self.limit=8;self.used=0;self.expires=0.0;self.lock=threading.RLock()
         # Owner-local dispatch to two different consumers. No model provider execution.
         self.subscribers={EVENT:self.consume_observation,CONTROL:self.regulate_admission}
@@ -56,15 +60,15 @@ class Receiver:
         return receipt
 
     def receive(self,cap,corr,outer):
-        if cap not in self.subscribers or not isinstance(corr,str) or not IDENT.fullmatch(corr) or not isinstance(outer,dict) or set(outer)!={"origin","target","body_b64","originProof"} or outer["origin"]!="N01" or outer["target"]!="JEV":raise CirculationError("CIRCULATION_IDENTITY")
+        if cap not in self.subscribers or not isinstance(corr,str) or not IDENT.fullmatch(corr) or not isinstance(outer,dict) or set(outer)!={"origin","target","body_b64","originProof"} or outer["origin"]!=self.origin or outer["target"]!="JEV":raise CirculationError("CIRCULATION_IDENTITY")
         b64=outer["body_b64"];sig=outer["originProof"]
-        if not isinstance(b64,str) or len(b64)>12288 or not isinstance(sig,str) or not hmac.compare_digest(proof(self.key,"",cap,corr,b64),sig):raise CirculationError("CIRCULATION_AUTH_REQUIRED",403)
+        if not isinstance(b64,str) or len(b64)>12288 or not isinstance(sig,str) or not hmac.compare_digest(origin_proof(self.key,self.origin,"",cap,corr,b64),sig):raise CirculationError("CIRCULATION_AUTH_REQUIRED",403)
         try:
             raw=base64.b64decode(b64,validate=True)
-            if len(raw)>8192:raise ValueError("bound")
+            if len(raw)>8192 or base64.b64encode(raw).decode()!=b64:raise ValueError("bound")
             p=parse(raw)
         except (ValueError,UnicodeError):raise CirculationError("CIRCULATION_PAYLOAD_INVALID") from None
-        if not isinstance(p,dict) or p.get("origin")!="N01" or p.get("target")!="JEV":raise CirculationError("CIRCULATION_IDENTITY")
+        if not isinstance(p,dict) or p.get("origin")!=self.origin or p.get("target")!="JEV":raise CirculationError("CIRCULATION_IDENTITY")
         if cap==EVENT:
             identifier=p.get("eventId")
             if set(p)!={"origin","target","eventId","correlationId","type","data"} or p.get("correlationId")!=corr or p.get("type")!="soul.observation" or not isinstance(p.get("data"),dict) or len(encoded(p["data"]))>4096:raise CirculationError("CIRCULATION_EVENT_INVALID")
@@ -82,9 +86,10 @@ class Receiver:
                 if self.used>=self.limit:raise CirculationError("CIRCULATION_RATE_LIMIT",429)
                 self.used+=1
             receipt=self.subscribers[cap](p,corr)
+            if self.origin!="N01":receipt.update(origin=self.origin,bodySha256=hashlib.sha256(raw).hexdigest())
             self.history=self.history[-100:]
             out=base64.b64encode(encoded(receipt)).decode()
-            return {"receipt_b64":out,"consumerProof":proof(self.key,"/receipt",cap,corr,out)}
+            return {"receipt_b64":out,"consumerProof":origin_proof(self.key,self.origin,"/receipt",cap,corr,out)}
 
 class Handler(BaseHTTPRequestHandler):
     def setup(self):
@@ -100,15 +105,20 @@ class Handler(BaseHTTPRequestHandler):
             length=int(self.headers.get("Content-Length","0"))
             if not 0<length<=16384:raise CirculationError("CIRCULATION_PAYLOAD_BOUND",413)
             m=parse(self.rfile.read(length))
-            if not isinstance(m,dict) or set(m)!={"source","gateway","capability","correlation_id","timestamp_ms","payload"} or m["source"]!="N01" or m["gateway"]!="N07" or type(m["timestamp_ms"]) is not int or abs(int(time.time()*1000)-m["timestamp_ms"])>30000:raise CirculationError("CIRCULATION_IDENTITY")
-            self.respond(200,self.server.receiver.receive(m["capability"],m["correlation_id"],m["payload"]))
+            if not isinstance(m,dict) or set(m)!={"source","gateway","capability","correlation_id","timestamp_ms","payload"} or not isinstance(m["source"],str) or not re.fullmatch(r"N0[1-7]",m["source"]) or m["gateway"]!="N07" or type(m["timestamp_ms"]) is not int or abs(int(time.time()*1000)-m["timestamp_ms"])>30000:raise CirculationError("CIRCULATION_IDENTITY")
+            receiver=self.server.receivers.get(m["source"])
+            if receiver is None:raise CirculationError("CIRCULATION_CONFIG_INVALID",503)
+            self.respond(200,receiver.receive(m["capability"],m["correlation_id"],m["payload"]))
         except CirculationError as exc:self.respond(exc.status,{"code":str(exc)})
         except (ValueError,TypeError,KeyError,OSError):self.respond(400,{"code":"CIRCULATION_PAYLOAD_INVALID"})
 
 def main():
     if os.getenv("JEV_CIRCULATION_ENABLED")!="true":raise RuntimeError("CIRCULATION_DISABLED")
-    key=os.environ["SOUL_N01_CIRCULATION_JEV_KEY"]
-    server=HTTPServer(("127.0.0.1",int(os.environ["JEV_CIRCULATION_PORT"])),Handler);server.receiver=Receiver(key)
+    keys={"N01":os.getenv("SOUL_N01_CIRCULATION_JEV_KEY","")}
+    keys.update({f"N0{i}":os.getenv(f"SOUL_CIRCULATION_N0{i}_JEV_KEY","") for i in range(2,8)})
+    receivers={origin:Receiver(key,origin=origin) for origin,key in keys.items() if len(key.encode())>=32 and list(keys.values()).count(key)==1}
+    if not receivers:raise RuntimeError("CIRCULATION_CONFIG_INVALID")
+    server=HTTPServer(("127.0.0.1",int(os.environ["JEV_CIRCULATION_PORT"])),Handler);server.receivers=receivers
     server.serve_forever()
 
 if __name__=="__main__":main()
