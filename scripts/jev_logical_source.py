@@ -53,7 +53,17 @@ class Gateway:
         if cap==EVENT:
             if receipt.get("state")!="CONSUMED" or receipt.get("eventId")!=p["eventId"] or target=="CCRO" and receipt.get("ccro_validation") is not True:raise RuntimeError("OWNER_CONSUMPTION_INVALID")
         elif receipt.get("state") not in ("APPLIED","NO_EFFECT") or receipt.get("commandId")!=p["commandId"] or receipt.get("after")!=max(1,int(8*p["processingRateFactor"])):raise RuntimeError("OWNER_CONTROL_INVALID")
-        return {"state":receipt["state"],"evidence":receipt}
+        result={"state":receipt["state"],"evidence":receipt}
+        # Local attestation after actual pair HMAC and request identity checks.
+        # Never copy a lookalike field from the wire; no key, raw body or MAC.
+        if target=="CCRO" and cap==EVENT:
+            result["receipt_authentication"]={"schema":"ccro.sandhi.source-receipt-auth@1.0.0",
+                "scope":"SOURCE_VERIFIED_HMAC_AND_REQUEST_IDENTITY","origin":"JEV","target":target,
+                "capability":cap,"correlation_id":corr,"event_id":p["eventId"],
+                "request_body_sha256":sha(raw),"receipt_b64_sha256":sha(body.encode()),
+                "consumer_proof_sha256":sha(out["consumerProof"].encode()),"source_verified":True,
+                "offline_verification":"REQUIRES_ORIGINAL_ENVELOPE_AND_AUTHORIZED_KEY"}
+        return result
 
 class Source:
     """Owner-local event publication/consumption distinct from control workers."""
