@@ -1,4 +1,5 @@
 """Evidence from JEV-owned subscriber and control effects, not a provider execution."""
+import json, re
 from jev_logical_source import EVENT, CONTROL, Gateway, Source, encode, sha
 KIND="ccro.sandhi.observation@1.0.0"
 
@@ -29,5 +30,24 @@ class SandhiPublisher:
         # Only a bounded transport diagnostic, never payload bytes or keys.
         detail=detail if isinstance(detail,str) and len(detail)<=160 and all(c.isalnum() or c in "_:-." for c in detail) else "REDACTED"
         print(f"JEV_SANDHI_OBSERVATION {data['cycle_id']} {state} {detail}",flush=True)
+        # A reference, not a second ledger or independent verification of SARA.
+        safe=lambda v:isinstance(v,str) and re.fullmatch(r"[A-Za-z0-9_.:@-]{1,128}",v) is not None
+        hexdigest=lambda v:isinstance(v,str) and re.fullmatch(r"[a-f0-9]{64}",v) is not None
+        cycle=data.get("cycle_id");operation_corr=data.get("operation_correlation_id")
+        identity={"cycle_id":cycle if safe(cycle) else None,"operation_correlation_id":operation_corr if safe(operation_corr) else None,
+            "identity_registration_sha256_state":"LACUNA"}
+        auth=result.get("receipt_authentication")
+        if (state=="SANDHI_COMMIT" and safe(cycle) and safe(operation_corr) and isinstance(auth,dict) and
+            auth.get("source_verified") is True and auth.get("origin")=="JEV" and auth.get("target")=="CCRO" and
+            auth.get("correlation_id")==result.get("correlationId") and auth.get("event_id")==result.get("eventId") and
+            fruit.get("fruit_id")=="SANDHI-FRUIT:"+sha(encode(["jev",cycle])) and
+            fruit.get("owner_attested") is True and fruit.get("external_execution_verified") is False and
+            fruit.get("canonical_promotion") is False and fruit.get("identity_registration_status")=="LOCAL_IDENTITY_REGISTERED" and
+            all(hexdigest(fruit.get(k)) for k in ("identity_registration_sha256","record_sha256","snapshot_sha256")) and
+            fruit.get("durability_state") in ("FILE_PERSISTED_NOT_RESTART_VERIFIED","PROCESS_LOCAL_NOT_DURABLE")):
+            identity.update({k:fruit[k] for k in ("fruit_id","record_sha256","snapshot_sha256","identity_registration_sha256","identity_registration_status","durability_state")})
+            identity.update(identity_registration_sha256_state="AUTHENTICATED_RECEIPT_FIELD",
+                reference_scope="SOURCE_VERIFIED_OWNER_RECEIPT_NOT_LEDGER_RECONSTRUCTION",receipt_authentication=auth)
+        print("JEV_SANDHI_IDENTITY_REFERENCE "+json.dumps(identity,separators=(",",":")),flush=True)
         return {"state":state,"evidence":receipt}
     def close(self):self.source.close()
